@@ -11,41 +11,77 @@
 <script>
 
     let div = document.createElement("div");
-    div.setAttribute("style","margin:20px 20px 20px 20px;")
+    div.setAttribute("style","margin:20px 20px 20px 20px;");
     
     let input = document.createElement("input");
     input.setAttribute("type","password");
-    input.style.borderRadius = "10px"
+    input.setAttribute("placeholder","Enter password");
+    input.style.borderRadius = "10px";
+    input.style.cursor = "pointer";
 
     let submit = document.createElement("button");
     submit.style.borderRadius = "10px";
-    submit.style.backgroundColor = "yellow"
-    submit.style.color = "red"
-    submit.innerText = "Enter"
+    submit.style.backgroundColor = "yellow";
+    submit.style.color = "red";
+    submit.innerText = "Enter";
+    submit.style.cursor = "pointer";
+
     submit.onclick = ()=>{
-        if(input.value == 123){
-            cleardiv();
-            addphotos();
-            setInterval(()=>{
-                cleardiv();
-                addphotos();
-            },2000)
+        if(num.value>0 && num.value <= images.length){
+            if(time.value>0){
+                for (const password of passwords) {
+                    if(input.value == password){
+                        cleardiv();
+                        addphotos(num.value);
+                        setInterval(()=>{
+                            cleardiv();
+                            addphotos(num.value)
+                        },time.value*1000);
+                        break;
+                    }
+                }
+            }
+            else{
+                window.alert("Enter positive time")
+            }
+        }else{
+            window.alert("Enter valid number of photos");
         }
     }
 
+    let num = document.createElement("input");
+    num.setAttribute("type","number");
+    num.setAttribute("placeholder","Enter number of photos");
+    num.style.borderRadius = "10px";
+    num.style.cursor = "pointer";
+
+    let time = document.createElement("input");
+    time.setAttribute("type","number");
+    time.setAttribute("placeholder","Enter refresh time");
+    time.style.borderRadius = "10px";
+    time.style.cursor = "pointer";
+    
+    
+
+    div.appendChild(num);
+    div.appendChild(document.createElement("br"));
+    div.appendChild(time);
+    div.appendChild(document.createElement("br"));
     div.appendChild(input);
+    div.appendChild(document.createElement("br"));
     div.appendChild(submit);
     document.body.appendChild(div);
 
 
     const images = [];
+    const passwords = [123,"ayush","Vandana"];
 
     for(let i=1;i<=10;i++){
         images.push(`V${i}.jpeg`);
     };
 
-    const addphotos = function(){
-    for(let i=0;i<4;i++){
+    const addphotos = function(num){
+    for(let i=0;i<num;i++){
 
         let image = `images/${images[Math.floor(Math.random()*images.length)]}`;
 
