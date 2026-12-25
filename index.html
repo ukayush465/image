@@ -13,12 +13,38 @@
     let div = document.createElement("div");
     div.setAttribute("style","margin:20px 20px 20px 20px;")
     
+    let input = document.createElement("input");
+    input.setAttribute("type","password");
+    input.style.borderRadius = "10px"
+
+    let submit = document.createElement("button");
+    submit.style.borderRadius = "10px";
+    submit.style.backgroundColor = "yellow"
+    submit.style.color = "red"
+    submit.innerText = "Enter"
+    submit.onclick = ()=>{
+        if(input.value == 123){
+            cleardiv();
+            addphotos();
+            setInterval(()=>{
+                cleardiv();
+                addphotos();
+            },2000)
+        }
+    }
+
+    div.appendChild(input);
+    div.appendChild(submit);
+    document.body.appendChild(div);
+
+
     const images = [];
 
     for(let i=1;i<=10;i++){
         images.push(`V${i}.jpeg`);
     };
 
+    const addphotos = function(){
     for(let i=0;i<4;i++){
 
         let image = `images/${images[Math.floor(Math.random()*images.length)]}`;
@@ -34,5 +60,13 @@
     }
     
     document.body.appendChild(div);
+}
+
+    const cleardiv = function(){
+        div.innerHTML = "";
+    }
+
+
+    
 </script>
 </html>
