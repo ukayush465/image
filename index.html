@@ -18,6 +18,7 @@
     div.style.border = "2px solid red"
     div.style.borderRadius = "10px"
     
+    
     let input = document.createElement("input");
     input.setAttribute("type","password");
     input.setAttribute("placeholder","Enter password");
@@ -56,13 +57,13 @@
 
     let num = document.createElement("input");
     num.setAttribute("type","number");
-    num.setAttribute("placeholder","Enter number of photos");
+    num.setAttribute("placeholder","Enter Number of Photos");
     num.style.borderRadius = "10px";
     num.style.cursor = "pointer";
 
     let time = document.createElement("input");
     time.setAttribute("type","number");
-    time.setAttribute("placeholder","Enter refresh time");
+    time.setAttribute("placeholder","Enter Refresh Time(sec)");
     time.style.borderRadius = "10px";
     time.style.cursor = "pointer";
     
@@ -82,11 +83,25 @@
 
 
     const images = [];
-    const passwords = [123,"Ayush","Vandana"];
+    const passwords = [];
 
     for(let i=1;i<=10;i++){
         images.push(`V${i}.jpeg`);
     };
+
+    let pass_req = new XMLHttpRequest();
+    let pass_url = "https://my-server-7zlb.onrender.com/vandana/my-photos/passwords"
+    pass_req.open("GET",pass_url);
+    pass_req.onload = ()=>{
+        if(pass_req.status >= 200 && pass_req.status < 300){
+            let response = JSON.parse(pass_req.responseText).passwords;
+            response.forEach(pass_value => {
+                passwords.push(pass_value);
+            });
+            
+        }
+    }
+    pass_req.send();
 
     const addphotos = function(num){
     for(let i=0;i<num;i++){
